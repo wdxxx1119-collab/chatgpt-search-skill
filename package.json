@@ -1,0 +1,50 @@
+{
+  "name": "chatgpt-search",
+  "version": "1.0.0",
+  "description": "通过浏览器自动化调用 ChatGPT 进行智能搜索",
+  "author": "OpenClaw Community",
+  "license": "MIT",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test.js",
+    "run": "openclaw skill run chatgpt-search"
+  },
+  "keywords": [
+    "chatgpt",
+    "search",
+    "browser",
+    "automation",
+    "openclaw",
+    "skill"
+  ],
+  "dependencies": {
+    "@openclaw/tools": "^2026.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "openclaw": ">=2026.3.0"
+  },
+  "config": {
+    "defaultModel": "auto",
+    "defaultTimeout": 30000,
+    "autoSave": false,
+    "saveDirectory": "./search-results"
+  },
+  "examples": [
+    {
+      "name": "基础搜索",
+      "command": "openclaw skill run chatgpt-search --query \"量子计算的工作原理\"",
+      "description": "搜索量子计算相关知识"
+    },
+    {
+      "name": "技术研究",
+      "command": "openclaw skill run chatgpt-search --query \"多智能体系统最新架构\" --timeout 60000",
+      "description": "搜索技术研究，增加超时时间"
+    },
+    {
+      "name": "保存结果",
+      "command": "openclaw skill run chatgpt-search --query \"OpenClaw 更新\" --save-result --output-path result.json",
+      "description": "搜索并保存结果到文件"
+    }
+  ]
+}
